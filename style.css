@@ -73,3 +73,55 @@ footer a { margin-left: auto }
 .about h1, .section-title h2 { letter-spacing: -.025em }
 .links a,.top nav { font-size: .9rem }
 .links a:active { background: #454762 }
+
+/* Frosted panes, not a glass effect on every button. Keep a dark surface
+   behind text even if the device has no backdrop-filter. */
+:root {
+  --glass-edge: #a7b5ee3d;
+  --glass-solid: #1a2030;
+  --glass-fill: linear-gradient(155deg,#252f4cba 0%,#1b243ab8 36%,#121a2bc7 100%);
+}
+body {
+  background:
+    radial-gradient(ellipse at 87% 25%, #30214c76 0%, transparent 58%),
+    radial-gradient(ellipse at 6% 71%, #172f5e68 0%, transparent 62%),
+    #0b0e18;
+}
+.top { border-color: #9babef36 }
+.about,.card {
+  background: var(--glass-solid);
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 #e1eaff12;
+}
+.about { --glass-fill: linear-gradient(122deg,#293453ac,#152033bc 49%,#211b39b0) }
+.card:hover,.card:focus-within { border-color: #bbc6ff75 }
+.links a,.top nav a,footer a { min-height: 44px }
+.top nav a,footer a { display: inline-flex; align-items: center }
+@supports ((backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))) {
+  .about,.card {
+    -webkit-backdrop-filter: blur(7px) saturate(1.13);
+    backdrop-filter: blur(7px) saturate(1.13);
+  }
+  .about {
+    -webkit-backdrop-filter: blur(11px) saturate(1.14);
+    backdrop-filter: blur(11px) saturate(1.14);
+  }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right))) }
+  .top { min-height: 58px; padding: max(7px, env(safe-area-inset-top)) 0 7px }
+  .top nav { gap: clamp(9px, 3.2vw, 18px); font-size: .88rem }
+  .about { margin: 20px 0 27px; padding: 18px; --glass-fill: linear-gradient(122deg,#242d4aa8,#151d30c2) }
+  .cards { gap: 12px }
+  .card { padding: 17px }
+  .links { gap: 4px 5px }
+  .card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  footer { padding-bottom: max(16px, env(safe-area-inset-bottom)) }
+}
+@media (prefers-contrast: more) {
+  .about,.card { background: #192134; border-color: #a2aad1 }
+}
