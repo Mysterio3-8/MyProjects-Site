@@ -126,8 +126,6 @@ footer a { display: inline-flex; min-height: 44px; align-items: center }
 .portfolio-section .section-title { display: block; margin-bottom: 16px }
 .portfolio-section .section-title p { margin-top: 5px; color: var(--muted); font-size: .92rem }
 .card { min-height: 0 }
-.card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px }
-.status { color: #e4ce9d; font-size: .77rem; font-weight: 650 }
 .links { display: grid; width: 100%; gap: 7px; padding-top: 4px }
 .link-main a,.link-row a { width: 100%; justify-content: space-between; padding-inline: 10px }
 .link-main a { background: var(--action); border-color: #a9a0d559 }
@@ -140,3 +138,11 @@ footer a { display: inline-flex; min-height: 44px; align-items: center }
 }
 
 .link-row a { min-width: 0; gap: 3px; padding-inline: 8px; font-size: .83rem }
+
+/* Catalog cards end at their own content; other cards cannot stretch them. */
+.cards { align-items: start }
+.card { display: block; min-height: 0 }
+.card h3 { margin: 0 }
+.card p { margin: 8px 0 0 }
+.card .links { margin-top: 12px; padding-top: 0 }
+.card .state { color: #e4ce9d; font-weight: 650 }
