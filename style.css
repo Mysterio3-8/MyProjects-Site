@@ -220,3 +220,23 @@ footer { padding-top: 6px; padding-bottom: max(10px, env(safe-area-inset-bottom)
   .wrap { width: calc(100% - 2 * max(12px, env(safe-area-inset-left), env(safe-area-inset-right))) }
   .about { margin: 14px 0 23px }
 }
+
+/* The introduction uses its width instead of reserving a tall empty column. */
+.about {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: clamp(10px, 1.3vw, 18px) 0 clamp(14px, 1.5vw, 21px);
+  padding: clamp(13px, 1.6vw, 22px);
+}
+.about h1 { font-size: clamp(1.5rem, 2.65vw, 2rem) }
+.about-copy { display: grid; gap: 7px; line-height: 1.46 }
+.about-copy p + p { margin: 0 }
+.portfolio-section { margin-bottom: clamp(15px, 1.8vw, 26px) }
+.portfolio-section + .portfolio-section { padding-top: clamp(13px, 1.5vw, 20px) }
+.portfolio-section .section-title { margin-bottom: 10px }
+.card { gap: 7px; padding: clamp(14px, 1.45vw, 21px) }
+main > .portfolio-section:last-child { margin-bottom: 4px }
+footer { padding-top: 0 }
+@media (min-width: 800px) {
+  .about-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 34px) }
+}
