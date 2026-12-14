@@ -4,52 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Проекты Mysterio3-8: Telegram-боты, музыкальные сервисы, языковые тренажёры и медиа.">
+  <meta name="description" content="Проекты Ильи Сокруты: Telegram-боты, музыкальные сервисы, языковые тренажёры и медиа.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mysterio3-8 · Избранные проекты">
+  <meta property="og:title" content="Илья Сокрута · Проекты">
   <meta property="og:description" content="Telegram-боты, музыкальные сервисы, языковые тренажёры и медиа.">
-  <title>Mysterio3-8 · Избранные проекты</title>
+  <title>Илья Сокрута · Проекты</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#projects">К проектам</a>
   <header class="top wrap">
-    <a class="brand" href="./" aria-label="Mysterio3-8: главная"><span class="mark" aria-hidden="true">M</span>Mysterio3-8</a>
+    <a class="brand" href="./" aria-label="Илья Сокрута: главная"><span class="mark" aria-hidden="true">И</span>Илья Сокрута</a>
     <nav aria-label="Навигация">
-      <a href="#projects">Проекты</a>
       <a href="#about">Обо мне</a>
-      <a class="profile" href="https://github.com/Mysterio3-8">GitHub <span class="out" aria-hidden="true"></span></a>
+      <a href="#projects">Проекты</a>
     </nav>
   </header>
   <main class="wrap">
-    <section class="intro" aria-labelledby="headline">
-      <div class="intro-text">
-        <p class="eyebrow"><span class="dot"></span> Личная витрина</p>
-        <h1 id="headline">Делаю ботов,<br class="desktop"> сервисы <span>и медиа.</span></h1>
-        <p class="lead">От музыкального плеера в Telegram до языковых тренажёров и проектов о кино. Здесь то, что можно открыть и посмотреть.</p>
-        <a class="jump" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="poster" aria-hidden="true">
-        <span class="poster-top">M/38 <span>●</span></span>
-        <svg viewBox="0 0 300 260" role="presentation">
-          <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#424941" stroke-width="1"/></pattern></defs>
-          <rect width="300" height="260" fill="url(#grid)"/>
-          <path d="M20 220H144V154H257V82H282M20 238H163V173H275V102" fill="none" stroke="#dcff7a" stroke-width="4"/>
-          <path d="M20 154H80V91H148V33H282M20 173H99V110H167V52H282" fill="none" stroke="#a9b5a3" stroke-width="2"/>
-          <circle cx="80" cy="91" r="7" fill="#dcff7a"/><circle cx="257" cy="154" r="7" fill="#dcff7a"/>
-          <circle cx="148" cy="33" r="7" fill="#1c251d" stroke="#dcff7a" stroke-width="2"/>
-        </svg>
-        <span class="poster-bottom">СОФТ <b>·</b> TELEGRAM <b>·</b> МЕДИА</span>
-      </div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h1 id="about-title">Обо мне</h1>
+      <p>Я Илья Сокрута. Делаю Telegram-ботов, веб-сервисы и инструменты для работы с контентом. Мои проекты помогают слушать музыку в Telegram, учить языки и быстрее готовить публикации.</p>
     </section>
     <section id="projects" aria-labelledby="projects-title">
-      <div class="section-title"><h2 id="projects-title">Избранные проекты</h2><span>01 — 06</span></div>
+      <div class="section-title"><h2 id="projects-title">Избранные проекты</h2><span>01 — 15</span></div>
       <div class="cards">
         <article class="card music">
           <span class="category">01 / Музыка</span>
           <h3>Infinity Music</h3><p>Музыка внутри Telegram: поиск треков, плеер, библиотека и плейлисты.</p>
           <div class="links"><a href="https://t.me/muz_damn_bot">Открыть бота <span class="out" aria-hidden="true"></span></a><a href="https://infinitymusic.vip">Сайт <span class="out" aria-hidden="true"></span></a></div>
+          <details class="shots"><summary>Скриншоты интерфейса</summary>
+            <div class="shot-grid">
+              <figure><img src="screens/infinity-player.webp" width="570" height="1234" loading="lazy" alt="Плеер Infinity Music в демо-режиме"><figcaption>Плеер</figcaption></figure>
+              <figure><img src="screens/infinity-search.webp" width="570" height="1234" loading="lazy" alt="Поиск по музыкальному каталогу Infinity Music"><figcaption>Поиск</figcaption></figure>
+            </div>
+            <small>Демо-данные</small>
+          </details>
         </article>
         <article class="card tools">
           <span class="category">02 / Telegram</span>
@@ -59,7 +49,10 @@
         <article class="card edu">
           <span class="category">03 / Образование</span>
           <h3>LangNative</h3><p>Проект для изучения языков: тренажёры и короткие учебные материалы. Публичные подборки уже можно читать во ВКонтакте.</p>
-          <div class="links"><a href="https://vk.ru/club239331012">Английский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242408187">Китайский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243403005">Корейский <span class="out" aria-hidden="true"></span></a></div>
+          <div class="links"><a href="https://langnative.vercel.app/">Сайт <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club239331012">Английский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242408187">Китайский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243403005">Корейский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243301314">Испанский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243402989">Турецкий <span class="out" aria-hidden="true"></span></a></div>
+          <details class="shots"><summary>Скриншот сайта</summary>
+            <div class="shot-grid"><figure style="grid-column:1/-1"><img src="screens/langnative.webp" width="840" height="396" loading="lazy" alt="Главная страница NATIVE Edu"><figcaption>Главная страница NATIVE Edu</figcaption></figure></div>
+          </details>
         </article>
         <article class="card cinema">
           <span class="category">04 / Медиа</span>
@@ -76,13 +69,48 @@
           <h3>Новости в трёх словах</h3><p>Короткие новости для тех, кто хочет понять главное, не пролистывая длинную ленту.</p>
           <div class="links"><a href="https://t.me/NewsThreeWord">Telegram <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242518538">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
+        <article class="card music" id="lyrics-studio">
+          <span class="category">07 / Музыка</span>
+          <h3>Infinity Lyrics Studio</h3><p>Прототип редактора текстов песен, который работает в браузере.</p>
+        </article>
+        <article class="card tools" id="randomizer">
+          <span class="category">08 / Telegram</span>
+          <h3>RandomizerBot</h3><p>Бот и мини-приложение для розыгрышей в Telegram: создание, участие и проверяемые итоги.</p>
+        </article>
+        <article class="card tools" id="freenet">
+          <span class="category">09 / Веб-сервисы</span>
+          <h3>FreeNet</h3><p>Проект платформы, где можно делиться знаниями и идеями, искать специалистов и собирать команды.</p>
+        </article>
+        <article class="card edu" id="fl-takes">
+          <span class="category">10 / Windows</span>
+          <h3>SreenRecord</h3><p>Утилита для записи экрана и экспорта вертикальных Shorts. Работает как отдельное приложение для Windows.</p>
+        </article>
+        <article class="card edu" id="open-code">
+          <span class="category">11 / Windows</span>
+          <h3>FreeOpenCode</h3><p>Утилита для управления сетевым подключением OpenCode на Windows.</p>
+        </article>
+        <article class="card tools" id="vkchanels">
+          <span class="category">12 / Автоматизация</span>
+          <h3>Автоматизация контента</h3><p>Инструменты для подготовки контента и публикаций в каналах.</p>
+        </article>
+        <article class="card cinema" id="evolution-cars">
+          <span class="category">13 / Медиа</span>
+          <h3>Evolution Cars</h3><p>Автомобильные видео и публикации во ВКонтакте.</p>
+          <div class="links"><a href="https://vk.ru/club241636103">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
+        </article>
+        <article class="card news" id="world-breath">
+          <span class="category">14 / Медиа</span>
+          <h3>Дыхание мира</h3><p>Сообщество о природе, пейзажах и путешествиях.</p>
+          <div class="links"><a href="https://vk.ru/club233572526">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
+        </article>
+        <article class="card news" id="memes">
+          <span class="category">15 / Медиа</span>
+          <h3>Мемы | Юмор</h3><p>Мемы и короткие юмористические клипы во ВКонтакте.</p>
+          <div class="links"><a href="https://vk.ru/club242212624">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
+        </article>
       </div>
     </section>
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div><p class="eyebrow"><span class="dot"></span> За проектами</p><h2 id="about-title">Обо мне</h2></div>
-      <div><p>Собираю инструменты под конкретные задачи: чтобы слушать музыку не выходя из Telegram, учить языки небольшими порциями или тратить меньше времени на подготовку контента. Мне интересно делать и сам сервис, и то, как им пользуются.</p><a href="https://github.com/Mysterio3-8">Мой профиль на GitHub <span class="out" aria-hidden="true"></span></a></div>
-    </section>
   </main>
-  <footer class="wrap"><span>Mysterio3-8 · MyProjects</span><a href="#">Наверх ↑</a></footer>
+  <footer class="wrap"><a href="#">Наверх ↑</a></footer>
 </body>
 </html>
