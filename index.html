@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Проекты Ильи: Telegram-боты, музыкальные сервисы, языковые тренажёры и медиа.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Илья · Проекты">
@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="constellations" aria-hidden="true"></canvas>
   <a class="skip" href="#projects">К проектам</a>
   <header class="top wrap">
-    <a class="brand" href="./" aria-label="Илья: главная"><span class="mark" aria-hidden="true">И</span>Илья</a>
+    <span class="brand"><span class="mark" aria-hidden="true">И</span>Илья</span>
     <nav aria-label="Навигация">
       <a href="#about">Обо мне</a>
       <a href="#projects">Проекты</a>
@@ -27,90 +28,99 @@
       <div><p>Делаю ботов для Telegram, автоматизирую подготовку контента и публикации на YouTube, в TikTok, во ВКонтакте и Telegram-каналах. Ещё пишу локальные программы, которые берут на себя повторяющиеся задачи: от записи экрана до подготовки коротких видео.</p><p style="margin-top:0.65em">Ниже — мои проекты: боты, сайты, каналы, сообщества и скриншоты интерфейсов.</p></div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
-      <div class="section-title"><h2 id="projects-title">Избранные проекты</h2><span>01 — 15</span></div>
+      <div class="section-title"><h2 id="projects-title">Избранные проекты</h2></div>
       <div class="cards">
         <article class="card music">
-          <span class="category">01 / Музыка</span>
+          <span class="category">Музыка</span>
           <h3>Infinity Music</h3><p>Музыка внутри Telegram: поиск треков, плеер, библиотека и плейлисты.</p>
           <div class="links"><a href="https://t.me/muz_damn_bot">Открыть бота <span class="out" aria-hidden="true"></span></a><a href="https://infinitymusic.vip">Сайт <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/infinitymusicplayer">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://www.tiktok.com/@infinitymuzik">TikTok <span class="out" aria-hidden="true"></span></a><a href="https://www.youtube.com/@InfinityMusicRare">YouTube <span class="out" aria-hidden="true"></span></a></div>
-          <details class="shots"><summary>Скриншоты интерфейса</summary>
+          <details class="shots"><summary>Скриншоты</summary>
             <div class="shot-grid">
-              <figure><img src="screens/infinity-player.webp" width="570" height="1234" loading="lazy" alt="Плеер Infinity Music в демо-режиме"><figcaption>Плеер</figcaption></figure>
-              <figure><img src="screens/infinity-search.webp" width="570" height="1234" loading="lazy" alt="Поиск по музыкальному каталогу Infinity Music"><figcaption>Поиск</figcaption></figure>
+              <figure><a href="live-shots/yt-infinity.webp" aria-label="Открыть скриншот: Infinity Music на YouTube"><img src="live-shots/yt-infinity.webp" width="840" height="444" loading="lazy" decoding="async" alt="Infinity Music на YouTube"></a><figcaption>Infinity Music на YouTube</figcaption></figure>
+              <figure><a href="live-shots/tt-infinity.webp" aria-label="Открыть скриншот: Infinity Music в TikTok"><img src="live-shots/tt-infinity.webp" width="840" height="560" loading="lazy" decoding="async" alt="Infinity Music в TikTok"></a><figcaption>Infinity Music в TikTok</figcaption></figure>
             </div>
-            <small>Демо-данные</small>
           </details>
+
         </article>
         <article class="card tools">
-          <span class="category">02 / Telegram</span>
+          <span class="category">Telegram</span>
           <h3>PR TRON</h3><p>Бот взаимного продвижения. Можно выполнять задания или создавать свои, чтобы продвигать канал, группу или бота.</p>
           <div class="links"><a href="https://t.me/PRTronBot">Открыть бота <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/prtronpiar">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://t.me/PRTronNews">Новости в Telegram <span class="out" aria-hidden="true"></span></a><a href="https://t.me/PRTronHelpBot">Поддержка <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card edu">
-          <span class="category">03 / Образование</span>
+          <span class="category">Образование</span>
           <h3>LangNative</h3><p>Проект для изучения языков: тренажёры и короткие учебные материалы. Публичные подборки уже можно читать во ВКонтакте.</p>
           <div class="links"><a href="https://langnative.vercel.app/">Сайт <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club239331012">Английский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242408187">Китайский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243403005">Корейский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243301314">Испанский <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club243402989">Турецкий <span class="out" aria-hidden="true"></span></a></div>
-          <details class="shots"><summary>Скриншот сайта</summary>
-            <div class="shot-grid"><figure style="grid-column:1/-1"><img src="screens/langnative.webp" width="840" height="396" loading="lazy" alt="Главная страница NATIVE Edu"><figcaption>Главная страница NATIVE Edu</figcaption></figure></div>
+          <details class="shots"><summary>Скриншот</summary>
+            <div class="shot-grid">
+              <figure><a href="live-shots/langnative.webp" aria-label="Открыть скриншот: Главная страница NATIVE Edu"><img src="live-shots/langnative.webp" width="840" height="370" loading="lazy" decoding="async" alt="Главная страница NATIVE Edu"></a><figcaption>Главная страница NATIVE Edu</figcaption></figure>
+            </div>
           </details>
+
         </article>
         <article class="card cinema">
-          <span class="category">04 / Медиа</span>
+          <span class="category">Медиа</span>
           <h3>КиноЛайф</h3><p>Сообщество о кино во ВКонтакте. Подборки и видео для тех, кто ищет, что посмотреть.</p>
           <div class="links"><a href="https://vk.ru/club240120678">Открыть сообщество <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card minus">
-          <span class="category">05 / Музыка</span>
+          <span class="category">Музыка</span>
           <h3>Минус Звяга</h3><p>Музыкальный канал с минусовками. Можно послушать на YouTube или найти публикации в Telegram.</p>
           <div class="links"><a href="https://www.youtube.com/@MinusZvyaaga">YouTube <span class="out" aria-hidden="true"></span></a><a href="https://t.me/zvyagaminus">Telegram <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/minuszvyaga">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
+          <details class="shots"><summary>Скриншот</summary>
+            <div class="shot-grid">
+              <figure><a href="live-shots/yt-minus.webp" aria-label="Открыть скриншот: Минус Звяга на YouTube"><img src="live-shots/yt-minus.webp" width="840" height="347" loading="lazy" decoding="async" alt="Минус Звяга на YouTube"></a><figcaption>Минус Звяга на YouTube</figcaption></figure>
+            </div>
+          </details>
         </article>
         <article class="card news">
-          <span class="category">06 / Медиа</span>
+          <span class="category">Медиа</span>
           <h3>Новости в трёх словах</h3><p>Короткие новости для тех, кто хочет понять главное, не пролистывая длинную ленту.</p>
           <div class="links"><a href="https://t.me/NewsThreeWord">Telegram <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242518538">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card music" id="lyrics-studio">
-          <span class="category">07 / Музыка</span>
+          <span class="category">Музыка</span>
           <h3>Infinity Lyrics Studio</h3><p>Прототип редактора текстов песен, который работает в браузере.</p>
         </article>
         <article class="card tools" id="randomizer">
-          <span class="category">08 / Telegram</span>
+          <span class="category">Telegram</span>
           <h3>RandomizerBot</h3><p>Бот и мини-приложение для розыгрышей в Telegram: создание, участие и проверяемые итоги.</p>
         </article>
         <article class="card tools" id="freenet">
-          <span class="category">09 / Веб-сервисы</span>
+          <span class="category">Веб-сервисы</span>
           <h3>FreeNet</h3><p>Проект платформы, где можно делиться знаниями и идеями, искать специалистов и собирать команды.</p>
         </article>
         <article class="card edu" id="fl-takes">
-          <span class="category">10 / Windows</span>
+          <span class="category">Windows</span>
           <h3>SreenRecord</h3><p>Утилита для записи экрана и экспорта вертикальных Shorts. Работает как отдельное приложение для Windows.</p>
         </article>
         <article class="card edu" id="open-code">
-          <span class="category">11 / Windows</span>
+          <span class="category">Windows</span>
           <h3>FreeOpenCode</h3><p>Утилита для управления сетевым подключением OpenCode на Windows.</p>
         </article>
         <article class="card tools" id="vkchanels">
-          <span class="category">12 / Автоматизация</span>
+          <span class="category">Автоматизация</span>
           <h3>Автоматизация контента</h3><p>Инструменты для подготовки контента и публикаций в каналах.</p>
         </article>
         <article class="card cinema" id="evolution-cars">
-          <span class="category">13 / Медиа</span>
+          <span class="category">Медиа</span>
           <h3>Evolution Cars</h3><p>Автомобильные видео и публикации во ВКонтакте.</p>
           <div class="links"><a href="https://vk.ru/club241636103">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card news" id="world-breath">
-          <span class="category">14 / Медиа</span>
+          <span class="category">Медиа</span>
           <h3>Дыхание мира</h3><p>Сообщество о природе, пейзажах и путешествиях.</p>
           <div class="links"><a href="https://vk.ru/club233572526">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card news" id="memes">
-          <span class="category">15 / Медиа</span>
+          <span class="category">Медиа</span>
           <h3>Мемы | Юмор</h3><p>Мемы и короткие юмористические клипы во ВКонтакте.</p>
           <div class="links"><a href="https://vk.ru/club242212624">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
       </div>
     </section>
   </main>
-  <footer class="wrap"><a href="#">Наверх ↑</a></footer>
+  <footer class="wrap"><button id="motion-toggle" type="button" hidden>Остановить фон</button><a href="#">Наверх ↑</a></footer>
+  <script src="constellations.js" defer></script>
 </body>
 </html>
