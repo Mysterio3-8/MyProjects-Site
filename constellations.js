@@ -5,10 +5,8 @@
   if (!paint) return;
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = document.querySelector('#motion-toggle');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, active: false };
-  let paused = false;
   let width, height, reach, points, frame = 0, prior = 0, elapsed = 0;
   let randomState = 43923;
   const rand = () => {
@@ -60,10 +58,10 @@
         const dx = x - px, dy = y - py, distance = Math.hypot(dx, dy);
         const falloff = Math.max(0, 1 - distance / radius);
         highlight = falloff * hot;
-        // Nearby stars bend away and rotate around the pointer; no hard jumps.
-        const push = falloff * highlight * (1.1 + p.light * .5);
-        x += (dx - dy * .58) * push + ((px / width) - .5) * 11 * hot;
-        y += (dy + dx * .58) * push + ((py / height) - .5) * 9 * hot;
+        // Nearby stars lean toward the pointer, but keep their mesh spacing.
+        const pull = .43 * highlight * (1 + p.light * .25);
+        x -= dx * pull;
+        y -= dy * pull;
       }
       return { x, y, highlight, r: p.r, light: p.light };
     });
@@ -94,6 +92,23 @@
         paint.moveTo(a.x, a.y); paint.lineTo(b.x, b.y); paint.stroke();
       }
     }
+    if (hot > .003) {
+      const connected = dots.map(p => ({ p, gap: Math.hypot(p.x - px, p.y - py) }))
+        .filter(({gap}) => gap < radius * .9)
+        .sort((a,b) => a.gap - b.gap).slice(0, 5);
+      paint.lineWidth = 1.15;
+      for (const {p, gap} of connected) {
+        const strength = (1 - gap / radius) * hot;
+        paint.beginPath(); paint.moveTo(px,py); paint.lineTo(p.x,p.y);
+        paint.strokeStyle = `rgba(194,168,255,${Math.min(.9, .18 * hot + .86 * strength)})`;
+        paint.stroke();
+      }
+      if (connected.length) {
+        paint.beginPath(); paint.arc(px,py,2.4,0,Math.PI*2);
+        paint.fillStyle = `rgba(237,224,255,${hot * .94})`;
+        paint.fill();
+      }
+    }
     for (const p of dots) {
       paint.fillStyle = `rgba(225,219,251,${Math.min(1, p.light + p.highlight * .35)})`;
       paint.beginPath(); paint.arc(p.x, p.y, p.r + p.highlight * .75, 0, 2 * Math.PI); paint.fill();
@@ -116,11 +131,7 @@
   function syncMotion() {
     if (frame) cancelAnimationFrame(frame);
     frame = prior = 0;
-    if (toggle) {
-      toggle.hidden = quiet.matches;
-      toggle.textContent = paused ? 'Включить движение фона' : 'Остановить фон';
-    }
-    if (!paused && !quiet.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!quiet.matches && !document.hidden) frame = requestAnimationFrame(tick);
     else {
       pointer.active = false;
       pointer.strength = 0;
@@ -128,7 +139,6 @@
     }
   }
   function fit() { layout(); draw(elapsed); }
-  toggle?.addEventListener('click', () => { paused = !paused; syncMotion(); });
   fit();
   syncMotion();
   addEventListener('pointermove', event => {
