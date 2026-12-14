@@ -206,3 +206,17 @@ footer a { display: inline-flex; min-height: 44px; align-items: center }
 .card {
   grid-template-rows: var(--tile-size) minmax(var(--card-title,25px),max-content) minmax(var(--card-copy,var(--copy-space)),max-content) minmax(var(--card-actions,44px),max-content);
 }
+
+/* Use more of the window without crowding the individual actions. */
+.wrap { width: min(1512px, calc(100% - clamp(24px, 5vw, 88px))) }
+.about { margin: clamp(16px, 2vw, 30px) 0 clamp(20px, 2.5vw, 34px); padding: clamp(15px, 2.1vw, 28px) }
+.portfolio-section { margin-bottom: clamp(23px, 3.1vw, 43px) }
+.portfolio-section + .portfolio-section { padding-top: clamp(18px, 2.1vw, 29px) }
+.portfolio-section .section-title { margin-bottom: 12px }
+.cards { gap: clamp(10px, 1.4vw, 18px) }
+.card { padding: clamp(15px, 1.75vw, 24px) }
+footer { padding-top: 6px; padding-bottom: max(10px, env(safe-area-inset-bottom)) }
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 2 * max(12px, env(safe-area-inset-left), env(safe-area-inset-right))) }
+  .about { margin: 14px 0 23px }
+}
