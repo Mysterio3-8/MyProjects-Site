@@ -146,3 +146,63 @@ footer a { display: inline-flex; min-height: 44px; align-items: center }
 .card p { margin: 8px 0 0 }
 .card .links { margin-top: 12px; padding-top: 0 }
 .card .state { color: #e4ce9d; font-weight: 650 }
+
+.about-copy p + p { margin-top: .75em }
+.project-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  color: #d3dcfa;
+  background: #647ab137;
+  border: 1px solid #8e9dc04c;
+}
+.project-icon svg { width: 24px; height: 24px }
+.project-icon.music,.project-icon.violet { color: #e2d4ff; background: #8260b33b; border-color: #9e85ca57 }
+.project-icon.mint { color: #bce7df; background: #42806f30; border-color: #6da99953 }
+.project-icon.neutral { background: #69708730 }
+.project-icon.letters { font: 750 16px/1 Manrope, "Trebuchet MS", sans-serif; letter-spacing: -.025em }
+.card .links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px }
+.card .links a { width: auto; max-width: 100%; padding-inline: 11px; gap: 7px; color: var(--ink); background: #182034b0; border-color: #abb9ec41 }
+.card .links a.primary,.card .link-main a { background: #46548a; border-color: #8998cd85 }
+.card .links a:hover { background: #5263a0; border-color: #a4b2eb }
+.text-link { color: #d8dcff }
+@media (max-width: 600px) {
+  .about-copy p + p { margin-top: .65em }
+  .project-icon { width: 40px; height: 40px; margin-bottom: 10px }
+}
+
+/* Each set of rows has the same rhythm; cards without links omit the control. */
+.card {
+  --tile-size: 43px;
+  --copy-space: 6rem;
+  display: grid;
+  grid-template-rows: var(--tile-size) minmax(25px,max-content) minmax(var(--copy-space),max-content) minmax(44px,max-content);
+  gap: 9px;
+  align-items: start;
+}
+.card .project-icon { grid-row: 1; margin: 0 }
+.card h3 { grid-row: 2; margin: 0 }
+.card p { grid-row: 3; margin: 0 }
+.card .links { grid-row: 4; margin: 0 }
+@media (min-width: 871px) and (max-width: 1090px) {
+  .card { --copy-space: 7rem }
+  .card h3 { font-size: 1.12rem }
+}
+@media (max-width: 600px) {
+  .card { --tile-size: 40px; --copy-space: 6rem }
+  .card h3 { font-size: 1.16rem }
+}
+@media (max-width: 360px) {
+  .card { --copy-space: 7rem }
+}
+.card .links { flex-wrap: nowrap }
+.card .links a { min-width: 0; gap: 4px; padding-inline: 8px; line-height: 1.15 }
+.card .links a .out { flex-shrink: 0 }
+
+.card .links a { white-space: nowrap; flex: 0 0 auto }
+.card {
+  grid-template-rows: var(--tile-size) minmax(var(--card-title,25px),max-content) minmax(var(--card-copy,var(--copy-space)),max-content) minmax(var(--card-actions,44px),max-content);
+}

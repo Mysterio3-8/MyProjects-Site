@@ -12,7 +12,7 @@
   <meta property="og:description" content="Telegram-боты, музыкальные сервисы, языковые тренажёры и медиа.">
   <title>Мои проекты · Портфолио</title>
   <link rel="icon" href="icon.svg?v=844fcc216b" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0e59116d54">
+  <link rel="stylesheet" href="style.css?v=4f871a36da">
 </head>
 <body>
   <canvas id="constellations" aria-hidden="true"></canvas>
@@ -20,25 +20,31 @@
   <main class="wrap">
     <section class="about" id="about" aria-labelledby="about-title">
       <h1 id="about-title">Обо мне</h1>
-      <p>Делаю ботов для Telegram и программы для Windows. Автоматизирую подготовку контента и публикации на YouTube, в TikTok, ВКонтакте и Telegram-каналах.</p>
+      <div class="about-copy">
+        <p>Делаю ботов для Telegram и локальные программы для Windows. В ботах можно слушать музыку, проводить розыгрыши и продвигать сообщества. В программах автоматизирую то, что обычно съедает время: запись экрана, нарезку роликов и синхронизацию текста с музыкой.</p>
+        <p>Ещё настраиваю автоматическое ведение каналов. Мои инструменты ускоряют подготовку постов и видео, ставят материалы в очередь и публикуют их по расписанию на YouTube, в TikTok, во ВКонтакте и Telegram-каналах.</p>
+      </div>
     </section>
     <section class="portfolio-section" id="bots" aria-labelledby="bots-title">
       <div class="section-title"><h2 id="bots-title">Боты</h2><p>Сервисы, которыми можно пользоваться прямо в Telegram.</p></div>
       <div class="cards">
         <article class="card" id="infinity-music">
+          <span class="project-icon music" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18V6l11-2v12M9 18c0 1.7-1.6 3-3.5 3S2 20.1 2 18.5 3.6 16 5.5 16 9 16.9 9 18Zm11-2c0 1.7-1.6 3-3.5 3S13 18.1 13 16.5s1.6-2.5 3.5-2.5 3.5.9 3.5 2Z"/></svg></span>
           <h3>Infinity Music</h3>
-          <p>Музыкальный сервис в Telegram: в боте можно найти трек и сразу его послушать. Встроенный Mini App даёт плеер, медиатеку и плейлисты, не выходя из Telegram.</p>
-          <div class="links"><div class="link-main"><a href="https://t.me/muz_damn_bot">Открыть бота <span class="out" aria-hidden="true"></span></a></div><span class="link-label">Соцсети Infinity Music</span><div class="link-row"><a href="https://vk.ru/infinitymusicplayer">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://www.tiktok.com/@infinitymuzik">TikTok <span class="out" aria-hidden="true"></span></a><a href="https://www.youtube.com/@InfinityMusicRare">YouTube <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Музыка внутри Telegram: поиск треков, плеер, медиатека и свои плейлисты.</p>
+          <div class="links"><a class="primary" href="https://t.me/muz_damn_bot">Открыть бота <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="pr-tron">
+          <span class="project-icon social" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10v5h5l10 4V6l-10 4Zm5 5 2 5m10-11 1-1m-1 7 1 1"/></svg></span>
           <h3>PR TRON</h3>
-          <p>Бот для взаимного продвижения. Участники выполняют задания: подписываются на каналы, смотрят публикации, оставляют реакции. За это получают внутренние баллы, на которые можно запустить своё задание и продвигать канал, группу или бота.</p>
-          <div class="links"><div class="link-main"><a href="https://t.me/PRTronBot">Открыть бота <span class="out" aria-hidden="true"></span></a></div><span class="link-label">Сообщество и поддержка</span><div class="link-row"><a href="https://vk.ru/prtronpiar">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://t.me/PRTronNews">Новости <span class="out" aria-hidden="true"></span></a><a href="https://t.me/PRTronHelpBot">Поддержка <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Взаимное продвижение Telegram-каналов, групп и ботов через задания.</p>
+          <div class="links"><a class="primary" href="https://t.me/PRTronBot">Открыть бота <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/prtronpiar">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="randomizer">
+          <span class="project-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v7h12v-7m-6-4v11m0-11c-2 0-5-.8-5-3 0-2 2-2 3-1 1 1 2 4 2 4Zm0 0c2 0 5-.8 5-3 0-2-2-2-3-1-1 1-2 4-2 4Z"/></svg></span>
           <h3>Randomizer</h3>
-          <p>Бот и Mini App для розыгрышей. Организатор задаёт призы и условия участия, а подписчики вступают по кнопке. Бот проверяет условия, выбирает победителей и публикует итоги.</p>
-          <div class="links"><div class="link-main"><a href="https://t.me/randomizer_also_bot">Открыть бота <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Бот для розыгрышей в Telegram: условия участия, выбор победителей и публикация итогов.</p>
+          <div class="links"><a class="primary" href="https://t.me/randomizer_also_bot">Открыть бота <span class="out" aria-hidden="true"></span></a></div>
         </article>
       </div>
     </section>
@@ -46,28 +52,33 @@
       <div class="section-title"><h2 id="projects-title">Проекты</h2><p>Программы, веб-сервисы и инструменты для работы с контентом.</p></div>
       <div class="cards">
         <article class="card" id="lyrics-studio">
+          <span class="project-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 8 16-4 1 4-16 4m0 0h16v8H4Zm4-5 3 3m4-5 3 3m-9 7h6"/></svg></span>
           <h3>Infinity Lyrics Studio</h3>
-          <p>Локальный редактор караоке-видео. Загружаю аудио, текст песни и фон. Программа автоматически ставит строки на таймлайн, после чего их можно поправить и экспортировать готовое видео в MP4.</p>
+          <p>Локальный редактор караоке-видео: синхронизация строк песни с музыкой и экспорт в MP4.</p>
           
         </article>
         <article class="card" id="screen-record">
+          <span class="project-icon social" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><circle cx="12" cy="11" r="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
           <h3>Screen Record</h3>
-          <p>Программа для Windows: записывает экран и звук в MP4. Из записи можно вырезать нужный фрагмент, настроить кадр 9:16 и сохранить вертикальный ролик.</p>
+          <p>Windows-программа для записи экрана со звуком и создания вертикальных роликов.</p>
           
         </article>
         <article class="card" id="free-open-code">
+          <span class="project-icon neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span>
           <h3>Free Open Code</h3>
-          <p>Локальная утилита для OpenCode. Следит за подключением и помогает возобновить работу, если текущее соединение перестаёт отвечать. Это инструмент для существующего OpenCode, а не отдельный ИИ-ассистент.</p>
+          <p>Локальная утилита Windows для управления подключением OpenCode.</p>
           
         </article>
         <article class="card" id="langnative">
+          <span class="project-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6C9 4 5 4 3 6v13c3-2 6-2 9 0 3-2 6-2 9 0V6c-2-2-6-2-9 0Zm0 0v13"/></svg></span>
           <h3>LangNative</h3>
-          <p>Сайт с разговорными курсами и тренажёрами. Можно посмотреть программу, открыть пробный урок и попробовать языковые упражнения прямо в браузере.</p>
-          <div class="links"><div class="link-main"><a href="https://langnative.vercel.app/">Открыть сайт <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Платформа языковых курсов. В браузере можно посмотреть программу, попробовать урок и выполнить упражнения.</p>
+          <div class="links"><a class="primary" href="https://langnative.vercel.app/">Открыть сайт <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="automation">
+          <span class="project-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 7v7a4 4 0 0 0 4 4h8M5 10h6a4 4 0 0 0 4-4h2"/></svg></span>
           <h3>Автоматизация контента</h3>
-          <p>Набор программ, которые подготавливают материалы и публикуют их по расписанию в сообществах ВКонтакте и каналах Telegram.</p>
+          <p>Программы для подготовки и автоматической публикации материалов во ВКонтакте и Telegram.</p>
           
         </article>
       </div>
@@ -75,47 +86,62 @@
     <section class="portfolio-section" id="media" aria-labelledby="media-title">
       <div class="section-title"><h2 id="media-title">Автоматизация сообществ</h2><p>Каналы и сообщества ВКонтакте и Telegram, где публикации ведутся автоматически или такая настройка ещё в работе.</p></div>
       <div class="cards">
+        <article class="card" id="infinity-media">
+          <span class="project-icon music" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+          <h3>Соцсети Infinity Music</h3>
+          <p>Клипы, музыкальные публикации и новости проекта. Короткие ролики выходят также в <a class="text-link" href="https://www.tiktok.com/@infinitymuzik">TikTok</a>.</p>
+          <div class="links"><a class="primary" href="https://vk.ru/infinitymusicplayer">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://www.youtube.com/@InfinityMusicRare">YouTube <span class="out" aria-hidden="true"></span></a></div>
+        </article>
         <article class="card" id="kinolive">
+          <span class="project-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 4v16m10-16v16M4 9h3m-3 6h3m10-6h3m-3 6h3"/></svg></span>
           <h3>КиноЛайф</h3>
-          <p>Сообщество про кино. В нём выходят видеоподборки и публикации для тех, кто ищет фильм на вечер.</p>
-          <div class="links"><div class="link-main"><a href="https://vk.ru/club240120678">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Киноподборки и короткие видео для тех, кто ищет фильм на вечер.</p>
+          <div class="links"><a class="primary" href="https://vk.ru/club240120678">Открыть ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="minus">
+          <span class="project-icon music" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h2l2-6 3 12 3-14 3 16 2-8h3"/></svg></span>
           <h3>Минус Звяга</h3>
-          <p>Канал с минусовками: на YouTube можно послушать инструментальные версии, а новые публикации выходят также во ВКонтакте и Telegram.</p>
-          <div class="links"><div class="link-main"><a href="https://www.youtube.com/@MinusZvyaaga">YouTube <span class="out" aria-hidden="true"></span></a></div><div class="link-row"><a href="https://vk.ru/minuszvyaga">ВКонтакте <span class="out" aria-hidden="true"></span></a><a href="https://t.me/zvyagaminus">Telegram <span class="out" aria-hidden="true"></span></a></div></div>
+          <p>Музыкальные минусовки. Записи можно послушать на YouTube, а новые выпуски найти во ВКонтакте и в <a class="text-link" href="https://t.me/zvyagaminus">Telegram</a>.</p>
+          <div class="links"><a class="primary" href="https://www.youtube.com/@MinusZvyaaga">YouTube <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/minuszvyaga">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="news">
+          <span class="project-icon social" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg></span>
           <h3>Новости в трёх словах</h3>
           <p>Короткие сводки: что произошло и почему это важно. <span class="state">В разработке.</span></p>
-          <div class="links"><div class="link-main"><a href="https://t.me/NewsThreeWord">Telegram <span class="out" aria-hidden="true"></span></a></div><div class="link-row"><a href="https://vk.ru/club242518538">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
+          <div class="links"><a class="primary" href="https://t.me/NewsThreeWord">Telegram <span class="out" aria-hidden="true"></span></a><a href="https://vk.ru/club242518538">ВКонтакте <span class="out" aria-hidden="true"></span></a></div>
         </article>
         <article class="card" id="humor">
+          <span class="project-icon violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M8.5 14.5c2 2 5 2 7 0M9 10h.01M15 10h.01"/></svg></span>
           <h3>Мемы и юмор</h3>
           <p>Сообщество ВКонтакте с мемами и короткими смешными видео. <span class="state">В разработке.</span></p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club242212624">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
         </article>
         <article class="card" id="english">
+          <span class="project-icon mint letters" aria-hidden="true">EN</span>
           <h3>Английский каждый день</h3>
           <p>Действующее сообщество с повседневной лексикой и короткими материалами по английскому.</p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club239331012">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
         </article>
         <article class="card" id="chinese">
+          <span class="project-icon mint letters" aria-hidden="true">中</span>
           <h3>Китайский каждый день</h3>
           <p>Действующее сообщество: китайские слова, фразы и примеры употребления небольшими порциями.</p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club242408187">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
         </article>
         <article class="card" id="korean">
+          <span class="project-icon mint letters" aria-hidden="true">한</span>
           <h3>Корейский каждый день</h3>
           <p>Слова и выражения для повседневного общения на корейском. <span class="state">В разработке.</span></p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club243403005">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
         </article>
         <article class="card" id="spanish">
+          <span class="project-icon mint letters" aria-hidden="true">ES</span>
           <h3>Испанский каждый день</h3>
           <p>Разговорные фразы на испанском и примеры их употребления. <span class="state">В разработке.</span></p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club243301314">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
         </article>
         <article class="card" id="turkish">
+          <span class="project-icon mint letters" aria-hidden="true">TR</span>
           <h3>Турецкий каждый день</h3>
           <p>Слова и выражения для повседневного общения на турецком. <span class="state">В разработке.</span></p>
           <div class="links"><div class="link-main"><a href="https://vk.ru/club243402989">ВКонтакте <span class="out" aria-hidden="true"></span></a></div></div>
@@ -124,6 +150,7 @@
     </section>
   </main>
   <footer class="wrap"><a href="#">Наверх ↑</a></footer>
-  <script src="constellations.js?v=f22366d67a" defer></script>
+  <script src="constellations.js?v=8a0ba5ea5d" defer></script>
+  <script src="cards.js?v=ebf89b299c" defer></script>
 </body>
 </html>

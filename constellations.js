@@ -6,7 +6,7 @@
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const pointer = { x: 0, y: 0, active: false, strength: 0 };
+  const pointer = { x: 0, y: 0, anchorX: 0, anchorY: 0, since: 0, active: false, engaged: false, strength: 0 };
   const attached = [];
   let width, height, reach, points, frame = 0, prior = null;
   let randomState = 43923;
@@ -42,17 +42,17 @@
   }
   function movePoints(dt) {
     if (!points || dt === 0) return;
-    if (pointer.active) {
+    if (pointer.engaged) {
       // Hold the same nearby dots so the links don't swap at every small move.
       for (let i = attached.length - 1; i >= 0; i--) {
         const p = attached[i];
-        if (Math.hypot(p.x - pointer.x, p.y - pointer.y) > 280) attached.splice(i, 1);
+        if (Math.hypot(p.x - pointer.x, p.y - pointer.y) > 195) attached.splice(i, 1);
       }
-      if (attached.length < 3) {
+      if (attached.length < 2) {
         const candidates = points.filter(p => !attached.includes(p))
           .map(p => ({ p, gap: Math.hypot(p.x - pointer.x, p.y - pointer.y) }))
-          .filter(({gap}) => gap < 215).sort((a,b) => a.gap - b.gap);
-        attached.push(...candidates.slice(0, 3 - attached.length).map(x => x.p));
+          .filter(({gap}) => gap < 160).sort((a,b) => a.gap - b.gap);
+        attached.push(...candidates.slice(0, 2 - attached.length).map(x => x.p));
       }
     } else if (pointer.strength === 0) attached.length = 0;
 
@@ -60,10 +60,10 @@
     for (const p of points) {
       const i = attached.indexOf(p);
       let vx = p.homeX, vy = p.homeY;
-      if (pointer.active && i >= 0) {
+      if (pointer.engaged && i >= 0) {
         const dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
-        const radial = Math.max(-110, Math.min(100, (57 + i * 36 - d) * 2.45));
-        const tangential = i === 1 ? -33 : 33;
+        const radial = Math.max(-55, Math.min(37, (77 + i * 38 - d) * 1.24));
+        const tangential = i === 1 ? -17 : 17;
         if (d > 1) {
           vx = (dx * radial - dy * tangential) / d;
           vy = (dy * radial + dx * tangential) / d;
@@ -88,7 +88,7 @@
     const radius = Math.max(175, Math.min(245, reach * 1.33));
     const hot = pointer.strength;
     const px = pointer.x, py = pointer.y;
-    if (hot > .003) {
+    if (hot > .035) {
       const aura = paint.createRadialGradient(px, py, 0, px, py, radius);
       aura.addColorStop(0, `rgba(123,115,229,${hot * .19})`);
       aura.addColorStop(.46, `rgba(100,112,215,${hot * .09})`);
@@ -126,17 +126,17 @@
         paint.moveTo(a.x, a.y); paint.lineTo(b.x, b.y); paint.stroke();
       }
     }
-    if (hot > .003) {
-      paint.lineWidth = 1.25;
+    if (hot > .035) {
+      paint.lineWidth = 1.05;
       for (const p of attached) {
         const gap = Math.hypot(p.x - px, p.y - py);
         const strength = (1 - gap / radius) * hot;
         paint.beginPath(); paint.moveTo(px,py); paint.lineTo(p.x,p.y);
-        paint.strokeStyle = `rgba(194,168,255,${Math.min(.9, .18 * hot + .86 * strength)})`;
+        paint.strokeStyle = `rgba(194,168,255,${Math.min(.61, .09 * hot + .81 * strength)})`;
         paint.stroke();
       }
       if (attached.length) {
-        paint.beginPath(); paint.arc(px,py,2.4,0,Math.PI*2);
+        paint.beginPath(); paint.arc(px,py,1.8,0,Math.PI*2);
         paint.fillStyle = `rgba(237,224,255,${hot * .94})`;
         paint.fill();
       }
@@ -150,10 +150,11 @@
     const interval = fine.matches && width > 600 ? 15.5 : 31.5;
     if (prior === null || now - prior >= interval) {
       const dt = prior === null ? 1/60 : Math.min(45, now - prior) / 1000;
-      if (!pointer.active) {
-        pointer.strength *= Math.exp(-dt * 12);
-        if (pointer.strength < .015) pointer.strength = 0;
-      }
+      pointer.engaged = pointer.active && now - pointer.since >= 170;
+      const goal = pointer.engaged ? .74 : 0;
+      const easing = 1 - Math.exp(-dt * (pointer.engaged ? 6.5 : 10.5));
+      pointer.strength += (goal - pointer.strength) * easing;
+      if (!pointer.engaged && pointer.strength < .015) pointer.strength = 0;
       prior = now;
       movePoints(dt);
       draw();
@@ -165,7 +166,7 @@
     frame = 0; prior = null;
     if (!quiet.matches && !document.hidden) frame = requestAnimationFrame(tick);
     else {
-      pointer.active = false;
+      pointer.active = pointer.engaged = false;
       pointer.strength = 0;
       attached.length = 0;
       draw();
@@ -176,10 +177,15 @@
   syncMotion();
   addEventListener('pointermove', event => {
     if (!fine.matches || !frame || event.pointerType !== 'mouse') return;
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
+    const x = event.clientX, y = event.clientY;
+    if (!pointer.active || Math.hypot(x - pointer.anchorX, y - pointer.anchorY) >= 17) {
+      pointer.anchorX = x; pointer.anchorY = y;
+      pointer.since = event.timeStamp;
+      pointer.engaged = false;
+      attached.length = 0;
+    }
+    pointer.x = x; pointer.y = y;
     pointer.active = true;
-    pointer.strength = 1;
   }, {passive: true});
   const release = () => { pointer.active = false; };
   document.documentElement.addEventListener('pointerleave', release, {passive: true});
