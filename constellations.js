@@ -6,8 +6,9 @@
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, active: false };
-  let width, height, reach, points, frame = 0, prior = 0, elapsed = 0;
+  const pointer = { x: 0, y: 0, active: false, strength: 0 };
+  const attached = [];
+  let width, height, reach, points, frame = 0, prior = null;
   let randomState = 43923;
   const rand = () => {
     randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
@@ -17,8 +18,9 @@
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    const density = width <= 600 ? 20500 : 18500;
-    const count = Math.max(27, Math.min(94, Math.round(width * height / density)));
+    const mobile = width <= 600;
+    const count = mobile ? 35 : Math.max(64, Math.min(88, Math.round(width * height / 14500)));
+    attached.length = 0;
     // A few clusters and some open space look less like an even wallpaper.
     randomState = 43923;
     points = Array.from({length: count}, (_, i) => {
@@ -27,8 +29,10 @@
       if (width >= 700 && band < 4) x = 0.025 + x * 0.30;
       else if (width >= 700 && band < 7) x = 0.66 + x * 0.33;
       if (i < 4) y = .055 + i * .09 + y * .065;
-      return { x: x * width, y: y * height, phase: rand() * 6.28, speed: .1 + rand() * .16,
-        slide: 8 + 34 * rand(), r: .65 + rand() * 1.45, light: .3 + rand() * .6 };
+      const heading = rand() * Math.PI * 2;
+      const speed = (12 + 29 * rand()) * (mobile ? .78 : 1);
+      const homeX = Math.cos(heading) * speed, homeY = Math.sin(heading) * speed;
+      return { x: x * width, y: y * height, vx: homeX, vy: homeY, homeX, homeY, r: .65 + rand() * 1.45, light: .3 + rand() * .6 };
     });
     reach = Math.min(189, Math.max(100, Math.hypot(width, height) * .145));
     const scale = Math.min(devicePixelRatio || 1, 1.55, Math.sqrt(3200000 / (width * height)));
@@ -36,7 +40,49 @@
     canvas.height = Math.round(height * scale);
     paint.setTransform(scale, 0, 0, scale, 0, 0);
   }
-  function draw(t) {
+  function movePoints(dt) {
+    if (!points || dt === 0) return;
+    if (pointer.active) {
+      // Hold the same nearby dots so the links don't swap at every small move.
+      for (let i = attached.length - 1; i >= 0; i--) {
+        const p = attached[i];
+        if (Math.hypot(p.x - pointer.x, p.y - pointer.y) > 280) attached.splice(i, 1);
+      }
+      if (attached.length < 3) {
+        const candidates = points.filter(p => !attached.includes(p))
+          .map(p => ({ p, gap: Math.hypot(p.x - pointer.x, p.y - pointer.y) }))
+          .filter(({gap}) => gap < 215).sort((a,b) => a.gap - b.gap);
+        attached.push(...candidates.slice(0, 3 - attached.length).map(x => x.p));
+      }
+    } else if (pointer.strength === 0) attached.length = 0;
+
+    const relax = 1 - Math.exp(-dt * 5.7);
+    for (const p of points) {
+      const i = attached.indexOf(p);
+      let vx = p.homeX, vy = p.homeY;
+      if (pointer.active && i >= 0) {
+        const dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
+        const radial = Math.max(-110, Math.min(100, (57 + i * 36 - d) * 2.45));
+        const tangential = i === 1 ? -33 : 33;
+        if (d > 1) {
+          vx = (dx * radial - dy * tangential) / d;
+          vy = (dy * radial + dx * tangential) / d;
+        }
+      }
+      p.vx += (vx - p.vx) * relax;
+      p.vy += (vy - p.vy) * relax;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 0 || p.x > width) {
+        p.x = Math.min(width, Math.max(0, p.x)); p.vx *= -1; p.homeX *= -1;
+      }
+      if (p.y < 0 || p.y > height) {
+        p.y = Math.min(height, Math.max(0, p.y)); p.vy *= -1; p.homeY *= -1;
+      }
+    }
+  }
+
+  function draw() {
     if (!points) return;
     paint.clearRect(0, 0, width, height);
     const radius = Math.max(175, Math.min(245, reach * 1.33));
@@ -50,21 +96,9 @@
       paint.fillStyle = aura;
       paint.fillRect(px - radius, py - radius, radius * 2, radius * 2);
     }
-    const dots = points.map(p => {
-      let x = p.x + Math.sin(t * p.speed + p.phase) * p.slide;
-      let y = p.y + Math.cos(t * p.speed * .84 + p.phase) * p.slide;
-      let highlight = 0;
-      if (hot > .003) {
-        const dx = x - px, dy = y - py, distance = Math.hypot(dx, dy);
-        const falloff = Math.max(0, 1 - distance / radius);
-        highlight = falloff * hot;
-        // Nearby stars lean toward the pointer, but keep their mesh spacing.
-        const pull = .43 * highlight * (1 + p.light * .25);
-        x -= dx * pull;
-        y -= dy * pull;
-      }
-      return { x, y, highlight, r: p.r, light: p.light };
-    });
+    const dots = points.map(p => ({
+      ...p, highlight: hot > .003 ? hot * Math.max(0, 1 - Math.hypot(p.x - px, p.y - py) / radius) : 0,
+    }));
     for (let i = 0; i < dots.length; i++) {
       const a = dots[i];
       let close = [];
@@ -93,17 +127,15 @@
       }
     }
     if (hot > .003) {
-      const connected = dots.map(p => ({ p, gap: Math.hypot(p.x - px, p.y - py) }))
-        .filter(({gap}) => gap < radius * .9)
-        .sort((a,b) => a.gap - b.gap).slice(0, 5);
-      paint.lineWidth = 1.15;
-      for (const {p, gap} of connected) {
+      paint.lineWidth = 1.25;
+      for (const p of attached) {
+        const gap = Math.hypot(p.x - px, p.y - py);
         const strength = (1 - gap / radius) * hot;
         paint.beginPath(); paint.moveTo(px,py); paint.lineTo(p.x,p.y);
         paint.strokeStyle = `rgba(194,168,255,${Math.min(.9, .18 * hot + .86 * strength)})`;
         paint.stroke();
       }
-      if (connected.length) {
+      if (attached.length) {
         paint.beginPath(); paint.arc(px,py,2.4,0,Math.PI*2);
         paint.fillStyle = `rgba(237,224,255,${hot * .94})`;
         paint.fill();
@@ -115,41 +147,39 @@
     }
   }
   function tick(now) {
-    if (prior === 0 || now - prior >= 32) {
-      const dt = prior === 0 ? 0 : Math.min(50, now - prior) / 1000;
-      const ease = 1 - Math.exp(-dt * 13);
-      elapsed += dt;
-      pointer.x += (pointer.tx - pointer.x) * ease;
-      pointer.y += (pointer.ty - pointer.y) * ease;
-      pointer.strength += (Number(pointer.active) - pointer.strength) * ease;
-      if (!pointer.active && pointer.strength < .003) pointer.strength = 0;
+    const interval = fine.matches && width > 600 ? 15.5 : 31.5;
+    if (prior === null || now - prior >= interval) {
+      const dt = prior === null ? 1/60 : Math.min(45, now - prior) / 1000;
+      if (!pointer.active) {
+        pointer.strength *= Math.exp(-dt * 12);
+        if (pointer.strength < .015) pointer.strength = 0;
+      }
       prior = now;
-      draw(elapsed);
+      movePoints(dt);
+      draw();
     }
     frame = requestAnimationFrame(tick);
   }
   function syncMotion() {
     if (frame) cancelAnimationFrame(frame);
-    frame = prior = 0;
+    frame = 0; prior = null;
     if (!quiet.matches && !document.hidden) frame = requestAnimationFrame(tick);
     else {
       pointer.active = false;
       pointer.strength = 0;
-      draw(elapsed);
+      attached.length = 0;
+      draw();
     }
   }
-  function fit() { layout(); draw(elapsed); }
+  function fit() { layout(); draw(); }
   fit();
   syncMotion();
   addEventListener('pointermove', event => {
     if (!fine.matches || !frame || event.pointerType !== 'mouse') return;
-    if (!pointer.active && pointer.strength === 0) {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-    }
-    pointer.tx = event.clientX;
-    pointer.ty = event.clientY;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
     pointer.active = true;
+    pointer.strength = 1;
   }, {passive: true});
   const release = () => { pointer.active = false; };
   document.documentElement.addEventListener('pointerleave', release, {passive: true});
