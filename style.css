@@ -18,13 +18,13 @@ a { color: inherit; text-underline-offset: .24em }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }
 .skip { position: absolute; top: 8px; left: 8px; z-index: 4; padding: 8px 14px; border-radius: 6px; background: #d3c3ff; color: #141221; transform: translateY(-150%) }
 .skip:focus { transform: none }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-bottom: 1px solid var(--line) }
-.brand, .top nav { display: flex; align-items: center; gap: 11px; white-space: nowrap }
-.brand { font-size: 1.35rem; font-weight: 780; letter-spacing: -.035em }
-.brand > .mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #a48cff69; border-radius: 10px; background: #292a42; color: #e2d5ff; font: 750 17px/1 system-ui,sans-serif }
-.top nav { gap: clamp(14px,3vw,30px); color: var(--muted); font-size: .92rem; font-weight: 650 }
-.top nav a, footer a { text-decoration: none }
-.top nav a:hover, footer a:hover { color: #e4d7ff; text-decoration: underline }
+
+
+
+
+
+
+
 h1,h2,h3,p { margin: 0 }
 section[id] { scroll-margin-top: 20px }
 .about { display: grid; grid-template-columns: minmax(9rem,.65fr) minmax(0,2fr); gap: clamp(12px,4vw,36px); align-items: baseline; margin: clamp(22px,5vw,47px) 0 clamp(28px,6vw,58px); padding: clamp(18px,3.8vw,33px); border: 1px solid #b1b6ff23; border-radius: var(--radius); background: var(--surface) }
@@ -60,18 +60,18 @@ footer a { margin-left: auto }
 @media (max-width: 870px) { .cards { grid-template-columns: repeat(2,minmax(0,1fr)) } }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 32px) }
-  .top { padding: 13px 0 }
-  .brand { font-size: 1.13rem }
-  .brand > .mark { width: 29px; height: 29px }
+
+
+
   .about,.cards { grid-template-columns: 1fr }
   .about { gap: 9px }
   .card { min-height: 0 }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
 @font-face { font-family: Manrope; src: url("fonts/manrope.woff") format("woff"); font-style: normal; font-weight: 400 800; font-display: swap }
-.brand, h1, h2, h3 { font-family: Manrope, "Trebuchet MS", "Noto Sans", sans-serif }
+
 .about h1, .section-title h2 { letter-spacing: -.025em }
-.links a,.top nav { font-size: .9rem }
+.links a { font-size: .9rem }
 .links a:active { background: #454762 }
 
 /* Frosted panes, not a glass effect on every button. Keep a dark surface
@@ -87,7 +87,7 @@ body {
     radial-gradient(ellipse at 6% 71%, #172f5e68 0%, transparent 62%),
     #0b0e18;
 }
-.top { border-color: #9babef36 }
+
 .about,.card {
   background: var(--glass-solid);
   background: var(--glass-fill);
@@ -96,8 +96,8 @@ body {
 }
 .about { --glass-fill: linear-gradient(122deg,#293453ac,#152033bc 49%,#211b39b0) }
 .card:hover,.card:focus-within { border-color: #bbc6ff75 }
-.links a,.top nav a,footer a { min-height: 44px }
-.top nav a,footer a { display: inline-flex; align-items: center }
+.links a,footer a { min-height: 44px }
+
 @supports ((backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))) {
   .about,.card {
     -webkit-backdrop-filter: blur(7px) saturate(1.13);
@@ -110,8 +110,8 @@ body {
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right))) }
-  .top { min-height: 58px; padding: max(7px, env(safe-area-inset-top)) 0 7px }
-  .top nav { gap: clamp(9px, 3.2vw, 18px); font-size: .88rem }
+
+
   .about { margin: 20px 0 27px; padding: 18px; --glass-fill: linear-gradient(122deg,#242d4aa8,#151d30c2) }
   .cards { gap: 12px }
   .card { padding: 17px }
@@ -120,8 +120,11 @@ body {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+  main { padding-top: env(safe-area-inset-top, 0px) }
   footer { padding-bottom: max(16px, env(safe-area-inset-bottom)) }
 }
 @media (prefers-contrast: more) {
   .about,.card { background: #192134; border-color: #a2aad1 }
 }
+h1,h2,h3 { font-family: Manrope, "Trebuchet MS", "Noto Sans", sans-serif }
+footer a { display: inline-flex; min-height: 44px; align-items: center }
