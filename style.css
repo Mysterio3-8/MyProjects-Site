@@ -239,6 +239,7 @@ main > .portfolio-section:last-child { margin-bottom: 4px }
 footer { padding-top: 0 }
 @media (min-width: 800px) {
   .about-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 34px) }
+  .about-copy p:last-child { grid-column: 1 / -1 }
 }
 
 /* A single-column list does not need to reserve rows for neighboring cards. */
