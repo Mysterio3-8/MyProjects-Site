@@ -6,20 +6,30 @@
 
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const compact = matchMedia('(max-width: 600px), (pointer: coarse)');
   const pointer = { x: 0, y: 0, anchorX: 0, anchorY: 0, since: 0, active: false, engaged: false, strength: 0 };
   const attached = [];
-  let width, height, reach, points, frame = 0, prior = null;
+  let width, height, reach, points, mobile, pixelScale, frame = 0, prior = null;
   let randomState = 43923;
   const rand = () => {
     randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
     return randomState / 4294967296;
   };
   function layout() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
-    const mobile = width <= 600;
-    const count = mobile ? 35 : Math.max(64, Math.min(88, Math.round(width * height / 14500)));
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    const nextMobile = compact.matches;
+    const nextScale = devicePixelRatio || 1;
+    if (!nextWidth || !nextHeight ||
+        (nextWidth === width && nextHeight === height && nextMobile === mobile && nextScale === pixelScale)) return;
+    width = nextWidth;
+    height = nextHeight;
+    mobile = nextMobile;
+    pixelScale = nextScale;
+    const area = width * height;
+    const count = mobile
+      ? Math.max(22, Math.min(50, Math.round(area / 11300)))
+      : Math.max(64, Math.min(88, Math.round(area / 14500)));
     attached.length = 0;
     // A few clusters and some open space look less like an even wallpaper.
     randomState = 43923;
@@ -34,11 +44,13 @@
       const homeX = Math.cos(heading) * speed, homeY = Math.sin(heading) * speed;
       return { x: x * width, y: y * height, vx: homeX, vy: homeY, homeX, homeY, r: .65 + rand() * 1.45, light: .3 + rand() * .6 };
     });
-    reach = Math.min(189, Math.max(100, Math.hypot(width, height) * .145));
-    const scale = Math.min(devicePixelRatio || 1, 1.55, Math.sqrt(3200000 / (width * height)));
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    paint.setTransform(scale, 0, 0, scale, 0, 0);
+    reach = mobile
+      ? Math.min(108, Math.max(65, Math.min(width, height) * .22))
+      : Math.min(189, Math.max(100, Math.hypot(width, height) * .145));
+    const scale = Math.min(pixelScale, mobile ? 2 : 1.55, Math.sqrt(3200000 / area));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    paint.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   }
   function movePoints(dt) {
     if (!points || dt === 0) return;
@@ -90,9 +102,9 @@
     const px = pointer.x, py = pointer.y;
     if (hot > .035) {
       const aura = paint.createRadialGradient(px, py, 0, px, py, radius);
-      aura.addColorStop(0, `rgba(123,115,229,${hot * .19})`);
-      aura.addColorStop(.46, `rgba(100,112,215,${hot * .09})`);
-      aura.addColorStop(1, 'rgba(95,102,200,0)');
+      aura.addColorStop(0, `rgba(153,110,229,${hot * .19})`);
+      aura.addColorStop(.46, `rgba(123,91,209,${hot * .09})`);
+      aura.addColorStop(1, 'rgba(123,91,209,0)');
       paint.fillStyle = aura;
       paint.fillRect(px - radius, py - radius, radius * 2, radius * 2);
     }
@@ -114,8 +126,8 @@
           paint.beginPath();
           paint.moveTo(a.x, a.y); paint.lineTo(b.x, b.y); paint.lineTo(c.x, c.y);
           paint.closePath();
-          const tint = i % 2 ? '147,111,250' : '101,136,246';
-          paint.fillStyle = `rgba(${tint},${.12 + .22 * (a.highlight + b.highlight + c.highlight) / 3})`;
+          const tint = i % 2 ? '156,118,242' : '129,95,218';
+          paint.fillStyle = `rgba(${tint},${(mobile ? .08 : .12) + .22 * (a.highlight + b.highlight + c.highlight) / 3})`;
           paint.fill();
         }
       }
@@ -192,6 +204,8 @@
   addEventListener('blur', release);
   fine.addEventListener?.('change', release);
   addEventListener('resize', fit, {passive: true});
+  compact.addEventListener?.('change', fit);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(canvas);
   document.addEventListener('visibilitychange', syncMotion);
   quiet.addEventListener?.('change', syncMotion);
 })();
